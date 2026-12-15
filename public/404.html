@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>تطبيق هاتلي - العامرية</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var pathSegmentsToKeep = l.hostname.endsWith('github.io') ? 1 : 0;
+        var segments = l.pathname.split('/');
+        var basePath = segments.slice(0, 1 + pathSegmentsToKeep).join('/');
+        var routePath = segments.slice(1 + pathSegmentsToKeep).join('/');
+        var target =
+          l.protocol +
+          '//' +
+          l.hostname +
+          (l.port ? ':' + l.port : '') +
+          basePath +
+          '/?p=/' +
+          routePath.replace(/&/g, '~and~') +
+          (l.search ? '&q=' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+          l.hash;
+        l.replace(target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

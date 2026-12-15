@@ -24,6 +24,29 @@
     <script>
       (function () {
         try {
+          var l = window.location;
+          if (l.search && l.search.indexOf('p=/') !== -1) {
+            var params = new URLSearchParams(l.search);
+            var redirectedPath = params.get('p');
+            if (redirectedPath) {
+              var restoredQuery = params.get('q');
+              var cleanPath = redirectedPath.replace(/~and~/g, '&');
+              var queryPart = restoredQuery
+                ? '?' + restoredQuery.replace(/~and~/g, '&')
+                : '';
+              var baseTrimmed = l.pathname.replace(/\/$/, '');
+              var hashTarget =
+                l.hash || (cleanPath && cleanPath !== '/' ? '#' + cleanPath : '');
+              window.history.replaceState(
+                null,
+                '',
+                baseTrimmed + '/' + queryPart + hashTarget
+              );
+            }
+          }
+        } catch (e) {}
+
+        try {
           var saved = localStorage.getItem('hatly_amreya_theme_v1');
           var isDark = saved === 'dark';
           if (isDark) {

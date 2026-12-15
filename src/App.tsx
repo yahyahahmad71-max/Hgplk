@@ -52,6 +52,8 @@ function isSupervisorLocation(): boolean {
   const params = new URLSearchParams(window.location.search);
   return (
     hash === '#supervisor' ||
+    hash === '#/supervisor' ||
+    hash.startsWith('#/supervisor?') ||
     path.endsWith('/supervisor') ||
     path.endsWith('/supervisor/') ||
     params.get('portal') === 'supervisor'
@@ -960,11 +962,7 @@ export default function App() {
         onExitPortal={() => {
           setIsSupervisorRoute(false);
           if (typeof window !== 'undefined') {
-            window.history.replaceState(
-              null,
-              '',
-              import.meta.env.BASE_URL || '/'
-            );
+            window.location.hash = '#/';
           }
         }}
       />
@@ -979,8 +977,7 @@ export default function App() {
           onSelectSupervisor={() => {
             setIsSupervisorRoute(true);
             if (typeof window !== 'undefined') {
-              const baseUrl = import.meta.env.BASE_URL || '/';
-              window.history.replaceState(null, '', `${baseUrl}#supervisor`);
+              window.location.hash = '#/supervisor';
             }
           }}
           onContinueAsGuest={() => {

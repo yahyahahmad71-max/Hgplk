@@ -38,9 +38,6 @@ export default defineConfig(() => {
     },
     build: {
       chunkSizeWarningLimit: 1572864,
-      rollupOptions: {
-        external: ['react-dom'],
-      },
     },
   };
 });
