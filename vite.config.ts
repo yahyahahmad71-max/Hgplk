@@ -7,7 +7,8 @@ import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/Hitly-Ap/',
+    base: '/Hgplk/',
+      
     plugins: [
       react(),
       tailwindcss(),
