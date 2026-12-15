@@ -1,7 +1,5 @@
-import tailwindcss from
-'@tailwindcss/vite';
-import react from
-'@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { defineConfig } from 'vite';
@@ -34,7 +32,10 @@ export default defineConfig(() => {
       },
     },
     server: {
-      hmr: process.env.DISABLE_HMR === 'true' ? null : {},
+      hmr: process.env.DISABLE_HMR !== 'true' ? {} : false,
+    },
+    build: {
+      chunkSizeWarningLimit: 1572864,
     },
   };
 });
