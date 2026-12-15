@@ -1,9 +1,10 @@
-import {createRoot} from 'react-dom/client';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
 import App from './App.tsx';
 import './index.css';
 
 // Tier 1 Google Maps Platform global quota & auth failure defense
-(window as Window & {gm_authFailure?: () => void}).gm_authFailure = () => {
+(window as Window & { _gm_authFailure?: () => void })._gm_authFailure = () => {
   window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
 };
 
@@ -19,4 +20,8 @@ console.error = (...args: unknown[]) => {
   }
 };
 
-createRoot(document.getElementById('root')!).render(<App />);
+createRoot(document.getElementById('root')!).render(
+  <BrowserRouter basename="/Hgplk/">
+    <App />
+  </BrowserRouter>
+);
