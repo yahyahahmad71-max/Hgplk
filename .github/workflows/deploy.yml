@@ -1,7 +1,6 @@
 name: Deploy to GitHub Pages
 
 on:
-
   push:
     branches:
       - main
@@ -24,12 +23,13 @@ jobs:
           node-version: 20
 
       - name: Install dependencies
-        run: npm install --no-package-lock
+        run: npm install --legacy-peer-deps
 
       - name: Build
         run: npm run build
 
       - name: Upload Artifacts
+
         uses: actions/upload-pages-artifact@v3
         with:
           path: './dist'
@@ -44,3 +44,4 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
