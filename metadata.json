@@ -1,0 +1,6 @@
+{
+  "name": "تطبيق هاتلي - العامرية",
+  "description": "منصة طلب وتوصيل الطعام الأولى في العامرية بالإسكندرية: مشويات، سوري، كشري، مأكولات بحرية، وحلويات شرقية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
