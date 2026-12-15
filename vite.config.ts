@@ -29,6 +29,8 @@ export default defineConfig(() => {
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
+        'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),
+        
       },
     },
     server: {
